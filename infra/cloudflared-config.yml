@@ -1,0 +1,17 @@
+# ==============================================================================
+# ПУТЬ: infra/cloudflared-config.yml
+# НАЗНАЧЕНИЕ: Конфигурация Cloudflare Zero-Trust Tunnel (Вариант А).
+#             Направляет трафик с твоего домена напрямую в локальный Unix-сокет
+#             сервера без открытия портов 80/443 на VPS.
+# ==============================================================================
+tunnel: chronosentinel-apu-tunnel
+credentials-file: /etc/cloudflared/credentials.json
+protocol: quic
+
+ingress:
+  - hostname: chrono.yourdomain.com
+    service: unix:/run/chronosentinel/uvicorn.sock
+    originRequest:
+      connectTimeout: 5s
+      noTLSVerify: false
+  - service: http_status:404

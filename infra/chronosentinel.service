@@ -1,0 +1,33 @@
+[Unit]
+Description=ChronoSentinel Core Engine (APU Schedule & Alarm Orchestrator)
+After=network-online.target cloudflared.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=chronosentinel
+Group=chronosentinel
+WorkingDirectory=/opt/AlarmAI/server
+EnvironmentFile=/opt/AlarmAI/server/.env
+ExecStart=/opt/AlarmAI/server/.venv/bin/uvicorn app.main:app --uds /run/chronosentinel/uvicorn.sock --loop uvloop --workers 1 --no-access-log
+Restart=always
+RestartSec=2s
+
+# Жесткие квоты cgroups v2 (Защита от утечек памяти)
+MemoryAccounting=true
+MemoryHigh=140M
+MemoryMax=200M
+CPUAccounting=true
+CPUQuota=85%
+
+# Директории состояния и сокета + изоляция systemd
+RuntimeDirectory=chronosentinel
+StateDirectory=chronosentinel
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/chronosentinel /run/chronosentinel /opt/AlarmAI/server/data
+
+[Install]
+WantedBy=multi-user.target

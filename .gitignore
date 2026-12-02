@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+fcm_service_account*.json
+
+# SQLite Databases & Runtime Data
+server/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Python Virtualenv & Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

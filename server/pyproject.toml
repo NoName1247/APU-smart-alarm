@@ -1,0 +1,47 @@
+# ==============================================================================
+# ПУТЬ: server/pyproject.toml
+# НАЗНАЧЕНИЕ: Конфигурация сборки и зависимостей для пакетного менеджера uv
+# ==============================================================================
+[project]
+name = "chronosentinel-server"
+version = "1.0.0"
+description = "Single-Tenant Context-Aware Alarm & Transit Orchestrator for APU Malaysia"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "uvloop>=0.21.0; sys_platform != 'win32'",
+    "pydantic>=2.9.2",
+    "pydantic-settings>=2.6.0",
+    "aiosqlite>=0.20.0",
+    "sqlite-vec>=0.1.6",
+    "curl-cffi>=0.7.3",
+    "aiogram>=3.13.1",
+    "apscheduler>=3.10.4",
+    "cryptography>=43.0.3",
+    "cachetools>=5.5.0",
+    "google-genai>=0.3.0",
+    "openai>=1.54.0",
+    "numpy>=2.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.2",
+    "mypy>=1.13.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*"]
+ignore_missing_imports = true
